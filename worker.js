@@ -14,16 +14,40 @@ function json(value,status=200) {
   return response(JSON.stringify(value),status,{'Content-Type':'application/json; charset=utf-8'});
 }
 
-async function authorized(request, password) {
-  const encode = new TextEncoder();
-  const value = request.headers.get('Authorization') || '';
-  const expected = 'Basic '+btoa('admin:'+password);
-  const [actualHash, expectedHash] = await Promise.all([value,expected].map(value =>
-    crypto.subtle.digest('SHA-256',encode.encode(value))));
-  const actual=new Uint8Array(actualHash), wanted=new Uint8Array(expectedHash);
+const encoder = new TextEncoder();
+const sessionName = 'dongne_admin';
+const sessionSeconds = 8 * 60 * 60;
+
+async function safeEqual(left,right) {
+  const hashes=await Promise.all([left,right].map(value=>crypto.subtle.digest('SHA-256',encoder.encode(value))));
+  const first=new Uint8Array(hashes[0]), second=new Uint8Array(hashes[1]);
   let difference=0;
-  for (let index=0;index<actual.length;index++) difference |= actual[index]^wanted[index];
+  for (let index=0;index<first.length;index++) difference |= first[index]^second[index];
   return difference===0;
+}
+
+async function sign(expires,password) {
+  const key=await crypto.subtle.importKey('raw',encoder.encode(password),
+    {name:'HMAC',hash:'SHA-256'},false,['sign']);
+  const signature=await crypto.subtle.sign('HMAC',key,encoder.encode('dongne-admin:'+expires));
+  return Array.from(new Uint8Array(signature),byte=>byte.toString(16).padStart(2,'0')).join('');
+}
+
+async function authorized(request,password) {
+  const value=request.headers.get('Authorization') || '';
+  if (value && await safeEqual(value,'Basic '+btoa('admin:'+password))) return true;
+  const session=(request.headers.get('Cookie')||'').split(';').map(cookie=>cookie.trim())
+    .find(cookie=>cookie.startsWith(sessionName+'='));
+  const match=session?.match(/^dongne_admin=(\d{1,12})\.([a-f0-9]{64})$/);
+  return !!match && Number(match[1])>Math.floor(Date.now()/1000) &&
+    await safeEqual(match[2],await sign(match[1],password));
+}
+
+async function loginPage(url,env,failed=false) {
+  const asset=await env.ASSETS.fetch(new URL('/editor/login.html',url));
+  const markup=(await asset.text()).replace('%%ERROR%%',failed?
+    '<p role="alert">사용자 이름 또는 비밀번호를 확인해 주세요.</p>':'');
+  return response(markup,failed?401:200,{'Content-Type':'text/html; charset=utf-8'});
 }
 
 function integer(value,min,max) {
@@ -63,13 +87,31 @@ function mediaType(bytes) {
 
 async function editor(request, env, url) {
   if (!env.ADMIN_PASSWORD) return response('관리자 설정이 필요합니다.',503);
-  if (!await authorized(request,env.ADMIN_PASSWORD)) return response('관리자 로그인이 필요합니다.',401,{
-    'Content-Type':'text/plain; charset=utf-8','WWW-Authenticate':'Basic realm="Dongne Ilbo Admin", charset="UTF-8"'
-  });
-
   const method=request.method;
-  if (['POST','DELETE'].includes(method) && request.headers.get('Origin')!==url.origin)
+  const origin=request.headers.get('Origin');
+  if (['POST','DELETE'].includes(method) && origin!==url.origin)
     return json({error:'동일한 사이트에서 요청해야 합니다.'},403);
+  if (url.pathname==='/admin/login' && method==='POST') {
+    if (!request.headers.get('Content-Type')?.startsWith('application/x-www-form-urlencoded') ||
+        Number(request.headers.get('Content-Length'))>4096) return response(null,400);
+    const raw=await request.text();
+    if(raw.length>4096) return response(null,400);
+    const form=new URLSearchParams(raw);
+    if (!await safeEqual(form.get('username')||'','admin') ||
+        !await safeEqual(form.get('password')||'',env.ADMIN_PASSWORD)) return loginPage(url,env,true);
+    const expires=String(Math.floor(Date.now()/1000)+sessionSeconds);
+    const cookie=`${sessionName}=${expires}.${await sign(expires,env.ADMIN_PASSWORD)}`;
+    return response(null,303,{'Location':'/admin','Set-Cookie':
+      cookie+`; Path=/; Max-Age=${sessionSeconds}; HttpOnly; Secure; SameSite=Lax`});
+  }
+  if (!await authorized(request,env.ADMIN_PASSWORD)) {
+    if (method==='GET' && ['/admin','/admin/'].includes(url.pathname)) return loginPage(url,env);
+    return json({error:'관리자 로그인이 필요합니다.'},401);
+  }
+  if (url.pathname==='/admin/logout' && method==='POST') {
+    return response(null,303,{'Location':'/admin','Set-Cookie':
+      sessionName+'=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax'});
+  }
   if (url.pathname==='/admin' || url.pathname==='/admin/' || url.pathname.startsWith('/editor/')) {
     if (method!=='GET' && method!=='HEAD') return response(null,405);
     const assetUrl=new URL(url);

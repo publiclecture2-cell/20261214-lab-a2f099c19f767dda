@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>관리자 로그인 | 동네일보</title>
+<style>
+body{margin:0;background:#f2f1f5;color:#191d30;font:1rem/1.55 system-ui,sans-serif}
+main{width:min(25rem,calc(100% - 2rem));margin:12vh auto;background:white;border:1px solid #d9d9e4;border-radius:.6rem;box-sizing:border-box;padding:1.3rem}
+h1{font-size:1.5rem} label{display:grid;gap:.25rem;margin-bottom:.8rem}
+input,button{font:inherit;padding:.5rem;border:1px solid #aeb1c1;border-radius:.3rem}
+button{background:#26334e;color:white;cursor:pointer}a{color:#26334e}p[role=alert]{color:#862d26}
+</style>
+<main>
+<a href="/">동네일보</a>
+<h1>관리자 로그인</h1>
+%%ERROR%%
+<form action="/admin/login" method="post">
+<label>사용자 이름 <input name="username" autocomplete="username" required></label>
+<label>비밀번호 <input name="password" type="password" autocomplete="current-password" required></label>
+<button type="submit">로그인</button>
+</form>
+</main>
+</html>
