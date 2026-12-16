@@ -1,0 +1,7 @@
+.git/
+.wrangler/
+worker.js
+wrangler.toml
+schema.sql
+.assetsignore
+.gitignore

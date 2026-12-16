@@ -1,0 +1,21 @@
+name = "moondo-20261214-room-14"
+main = "worker.js"
+compatibility_date = "2026-12-16"
+workers_dev = false
+preview_urls = false
+routes = [{ pattern = "sugoonsugoon.gltr-ous.us/*", zone_name = "gltr-ous.us" }]
+
+[assets]
+directory = "."
+binding = "ASSETS"
+html_handling = "none"
+run_worker_first = ["/", "/admin", "/admin/*", "/editor/*", "/editor"]
+
+[[d1_databases]]
+binding = "CARDS"
+database_name = "dongne-room14-cards"
+database_id = "ecf64250-246c-47d9-825c-744fd11cc96a"
+
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "dongne-room14-cards"

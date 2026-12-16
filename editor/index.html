@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>카드뉴스 편집기 | 동네일보</title>
+<link rel="stylesheet" href="/editor/editor.css">
+<script src="/editor/editor.js" defer></script>
+</head>
+<body>
+<header><a href="/">동네일보</a><h1>관리자 · 카드뉴스 편집기</h1></header>
+<main>
+<section aria-label="카드 미리보기">
+  <div class="navigation">
+    <button id="prev" aria-label="이전 카드">←</button>
+    <output id="page-count" aria-live="polite"></output>
+    <button id="next" aria-label="다음 카드">→</button>
+  </div>
+  <div id="viewport"><div id="card"></div></div>
+  <nav class="pages" aria-label="카드 번호"></nav>
+</section>
+<aside aria-label="편집 도구">
+  <div class="tools">
+    <h2>카드 편집</h2>
+    <div class="project">
+      <label>기사 제목 <input id="article-title" maxlength="300"></label>
+      <label>기사 원문 주소 <input id="article-url" type="url" maxlength="1800"></label>
+    </div>
+    <div class="actions">
+      <button id="load-prior">기존 카드 불러오기</button><button id="new-deck">새 카드 4장</button>
+      <button id="reload">저장본 불러오기</button>
+    </div>
+    <div class="actions">
+      <button id="earlier">카드 앞으로</button><button id="later">카드 뒤로</button>
+      <label>배경색 <input id="background-color" type="color"></label>
+    </div>
+    <div class="project">
+      <label>이미지 추가 <input id="add-image" type="file" accept="image/png,image/jpeg,image/webp"></label>
+      <label>선택 이미지 교체 <input id="replace-image" type="file" accept="image/png,image/jpeg,image/webp"></label>
+      <label>PNG 카드 가져오기 <input id="flattened" type="file" accept="image/png"></label>
+    </div>
+    <p>한 장으로 합쳐진 PNG는 배경으로 올려 그 위에 글자와 이미지를 추가할 수 있습니다. PNG에 합쳐진 기존 문구를 바꾸려면 편집 가능한 원본을 불러오거나 새 카드에서 글자 상자로 다시 만드세요.</p>
+    <div class="actions"><button id="add-text">글자 추가</button><button id="remove-layer">선택 요소 삭제</button></div>
+    <p>글자를 누르면 편집할 수 있습니다. 위쪽 손잡이로 옮기고, 오른쪽 손잡이로 너비를 조절하세요.</p>
+    <div class="properties">
+      <label>글꼴 <select id="font"><option value="sans">고딕</option><option value="serif">명조</option><option value="mono">고정폭</option></select></label><label>글자 크기 <input id="size" type="number" min="16" max="220"></label>
+      <label>글자 색상 <input id="color" type="color"></label>
+      <label>정렬 <select id="align"><option value="left">왼쪽</option><option value="center">가운데</option><option value="right">오른쪽</option></select></label>
+      <label>굵게 <input id="bold" type="checkbox"></label>
+    </div>
+    <div class="actions"><button id="undo">되돌리기</button><button id="reset">처음 배치</button></div>
+    <div class="actions"><button id="save" class="primary">저장</button><button id="download">이 카드 PNG</button></div>
+    <p id="status" role="status"></p>
+    <button id="delete-project">저장본 삭제</button>
+  </div>
+</aside>
+</main>
+</body>
+</html>

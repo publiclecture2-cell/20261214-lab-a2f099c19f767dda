@@ -1,0 +1,226 @@
+{
+  "title": "청와대, 부정청약 의심 354건 신속 수사 방침…334건은 위장전입 의심",
+  "url": "https://sugoonsugoon.gltr-ous.us/articles/2b1bd4768562.html",
+  "cards": [
+    {
+      "background": "/editor/backgrounds/01.png",
+      "boxes": [
+        {
+          "id": "label",
+          "text": "동네일보  |  주택 청약",
+          "x": 82,
+          "y": 74,
+          "w": 905,
+          "size": 31,
+          "color": "#ffd5a2",
+          "bold": true,
+          "align": "left",
+          "font": "sans"
+        },
+        {
+          "id": "title",
+          "text": "부정청약 의심 354건\n신속 수사 방침",
+          "x": 106,
+          "y": 254,
+          "w": 897,
+          "size": 78,
+          "color": "#ffe3ba",
+          "bold": true,
+          "align": "center",
+          "font": "sans"
+        },
+        {
+          "id": "credit",
+          "text": "AI 삽화",
+          "x": 82,
+          "y": 1252,
+          "w": 910,
+          "size": 28,
+          "color": "#ffffff",
+          "bold": true,
+          "align": "left",
+          "font": "sans"
+        }
+      ],
+      "backgroundColor": "#111a2e",
+      "images": []
+    },
+    {
+      "background": "/editor/backgrounds/02.png",
+      "boxes": [
+        {
+          "id": "label",
+          "text": "동네일보  |  조사 대상",
+          "x": 82,
+          "y": 74,
+          "w": 905,
+          "size": 31,
+          "color": "#ffd5a2",
+          "bold": true,
+          "align": "left",
+          "font": "sans"
+        },
+        {
+          "id": "title",
+          "text": "43개 단지",
+          "x": 78,
+          "y": 225,
+          "w": 930,
+          "size": 111,
+          "color": "#ffffff",
+          "bold": true,
+          "align": "left",
+          "font": "sans"
+        },
+        {
+          "id": "body",
+          "text": "정부는 2025년 7월~2026년 3월에\n분양한 약 2만 5천 가구의\n당첨자를 점검했다.",
+          "x": 82,
+          "y": 411,
+          "w": 910,
+          "size": 45,
+          "color": "#ffffff",
+          "bold": false,
+          "align": "left",
+          "font": "sans"
+        },
+        {
+          "id": "credit",
+          "text": "AI 삽화",
+          "x": 82,
+          "y": 1252,
+          "w": 910,
+          "size": 28,
+          "color": "#ffffff",
+          "bold": true,
+          "align": "left",
+          "font": "sans"
+        }
+      ],
+      "backgroundColor": "#111a2e",
+      "images": []
+    },
+    {
+      "background": "/editor/backgrounds/03.png",
+      "boxes": [
+        {
+          "id": "label",
+          "text": "동네일보  |  의심 유형",
+          "x": 82,
+          "y": 74,
+          "w": 905,
+          "size": 31,
+          "color": "#ffd5a2",
+          "bold": true,
+          "align": "left",
+          "font": "sans"
+        },
+        {
+          "id": "title",
+          "text": "334건",
+          "x": 78,
+          "y": 214,
+          "w": 930,
+          "size": 126,
+          "color": "#ffd5a2",
+          "bold": true,
+          "align": "left",
+          "font": "sans"
+        },
+        {
+          "id": "body",
+          "text": "전체 의심 사례 354건 중\n위장전입 의심 사례가\n334건으로 가장 많았다.",
+          "x": 82,
+          "y": 411,
+          "w": 910,
+          "size": 47,
+          "color": "#ffffff",
+          "bold": false,
+          "align": "left",
+          "font": "sans"
+        },
+        {
+          "id": "credit",
+          "text": "AI 삽화",
+          "x": 82,
+          "y": 1252,
+          "w": 910,
+          "size": 28,
+          "color": "#ffffff",
+          "bold": true,
+          "align": "left",
+          "font": "sans"
+        }
+      ],
+      "backgroundColor": "#111a2e",
+      "images": []
+    },
+    {
+      "background": "/editor/backgrounds/04.png",
+      "boxes": [
+        {
+          "id": "label",
+          "text": "동네일보  |  수사 방침",
+          "x": 82,
+          "y": 74,
+          "w": 905,
+          "size": 31,
+          "color": "#ffd5a2",
+          "bold": true,
+          "align": "left",
+          "font": "sans"
+        },
+        {
+          "id": "title",
+          "text": "위법 여부는\n수사로 가린다",
+          "x": 78,
+          "y": 199,
+          "w": 930,
+          "size": 87,
+          "color": "#ffffff",
+          "bold": true,
+          "align": "left",
+          "font": "sans"
+        },
+        {
+          "id": "body",
+          "text": "청와대는 2026년 12월 14일\n신속 수사 방침을 밝혔다.",
+          "x": 82,
+          "y": 432,
+          "w": 910,
+          "size": 44,
+          "color": "#ffffff",
+          "bold": false,
+          "align": "left",
+          "font": "sans"
+        },
+        {
+          "id": "source",
+          "text": "청와대, 부정청약 의심 354건 신속 수사 방침\n…334건은 위장전입 의심\nhttps://sugoonsugoon.gltr-ous.us/\narticles/2b1bd4768562.html",
+          "x": 82,
+          "y": 1041,
+          "w": 916,
+          "size": 28,
+          "color": "#ffffff",
+          "bold": true,
+          "align": "left",
+          "font": "sans"
+        },
+        {
+          "id": "credit",
+          "text": "AI 삽화",
+          "x": 82,
+          "y": 1252,
+          "w": 910,
+          "size": 28,
+          "color": "#ffffff",
+          "bold": true,
+          "align": "left",
+          "font": "sans"
+        }
+      ],
+      "backgroundColor": "#111a2e",
+      "images": []
+    }
+  ]
+}
